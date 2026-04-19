@@ -6,6 +6,10 @@ const courseSchema = new mongoose.Schema({
     required: [true, 'Please add a title'],
     unique: true,
   },
+  category: {
+    type: String,
+    default: 'General'
+  },
   duration: {
     type: String,
     required: [true, 'Please add duration'],
@@ -28,7 +32,7 @@ const courseSchema = new mongoose.Schema({
   },
   image: {
     type: String,
-    default: 'https://via.placeholder.com/300x200?text=Course+Image',
+    default: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
   },
   ramadanOffer: {
     type: Boolean,

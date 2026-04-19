@@ -13,11 +13,11 @@ const router = express.Router();
 router
   .route('/')
   .get(getStudents)
-  .post(protect, authorize('admin'), createStudent);
+  .post(protect, createStudent);
 
 router
   .route('/:id')
   .put(protect, authorize('admin'), updateStudent)
-  .delete(protect, authorize('admin'), deleteStudent);
+  .delete(protect, deleteStudent);
 
 module.exports = router;

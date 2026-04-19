@@ -1,11 +1,16 @@
 import { motion } from 'framer-motion';
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   BookOpen, Users, Star, ArrowRight, Download, 
   Globe, ShieldCheck, History, Laptop, Cpu 
 } from 'lucide-react';
+import TechZoneShowcase from '../components/TechZoneShowcase';
+import { RegionContext } from '../context/RegionContext';
 
 const Home = () => {
+  const { t } = useContext(RegionContext);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -36,18 +41,18 @@ const Home = () => {
               className="md:w-1/2 space-y-8"
             >
               <h1 className="text-4xl md:text-6xl font-bold leading-tight uppercase tracking-tight">
-                Global Standards. <br/>
-                <span className="text-accent italic">Local Excellence.</span>
+                {t('hero_1')} <br/>
+                <span className="text-accent italic">{t('hero_2')}</span>
               </h1>
-              <p className="text-lg text-blue-100 max-w-lg leading-relaxed">
-                Oxford-standard curriculum designed for the international classroom. TechZone Learning empowers students with learning paths that open doors to top universities globally.
+              <p className="text-lg text-white/80 max-w-lg leading-relaxed">
+                {t('hero_desc')}
               </p>
               <div className="flex flex-wrap gap-4 pt-4">
-                <Link to="/courses" className="px-8 py-3 bg-accent text-white font-bold hover:bg-orange-600 transition-all flex items-center ">
-                  BROWSE ALL COURSES <ArrowRight className="ml-2 w-5 h-5" />
+                <Link to="/courses" className="btn-primary text-lg px-8 py-3">
+                  {t('browse_courses')} <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
-                <Link to="/about" className="px-8 py-3 border-2 border-white/30 text-white font-bold hover:bg-white hover:text-primary transition-all">
-                  LEARN MORE
+                <Link to="/about" className="btn-outline text-lg px-8 py-3 text-white border-white hover:bg-white hover:text-primary">
+                  {t('learn_more')}
                 </Link>
               </div>
             </motion.div>
@@ -58,14 +63,53 @@ const Home = () => {
               transition={{ duration: 1 }}
               className="md:w-1/2"
             >
-              <div className="relative">
-                <div className="absolute -inset-4 bg-accent/20 blur-2xl rounded-full"></div>
-                <img 
-                  src="/images/academic-excellence.png" 
-                  alt="Academic Excellence" 
-                  className="relative rounded-sm shadow-2xl border-white border-[12px] transform -rotate-1 lg:rotate-2"
+              <motion.div 
+                className="relative group cursor-pointer"
+                whileHover={{ scale: 1.04, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+              >
+                {/* Glow Pulse */}
+                <div className="absolute -inset-4 bg-accent/30 blur-3xl rounded-full group-hover:bg-accent/60 transition-all duration-500"></div>
+
+                {/* Animated Border Ring */}
+                <motion.div
+                  className="absolute -inset-2 rounded-2xl border-2 border-accent/40 group-hover:border-accent"
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                  style={{ borderRadius: '16px' }}
                 />
-              </div>
+
+                {/* Image */}
+                <img
+                  src="/images/techzone-hero.png"
+                  alt="TechZone Learning"
+                  className="relative rounded-2xl shadow-2xl border-[3px] border-white/20 w-full object-cover group-hover:shadow-accent/40 group-hover:shadow-2xl transition-all duration-500"
+                />
+
+                {/* Text Overlay */}
+                <div className="absolute inset-0 flex flex-col items-center justify-end pb-8 rounded-2xl bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                  <motion.h2
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6, duration: 0.7 }}
+                    className="text-white text-2xl md:text-3xl font-extrabold tracking-widest uppercase text-center drop-shadow-lg"
+                    style={{ textShadow: '0 0 20px rgba(0,200,255,0.8), 0 2px 8px rgba(0,0,0,0.8)' }}
+                  >
+                    ⚡ TechZone Learning
+                  </motion.h2>
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1, duration: 0.6 }}
+                    className="text-accent text-xs md:text-sm tracking-[0.2em] mt-1 font-semibold uppercase"
+                  >
+                    Future of Education
+                  </motion.p>
+                </div>
+
+                {/* Hover Shine Effect */}
+                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-tr from-transparent via-white/10 to-transparent"></div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
@@ -80,7 +124,7 @@ const Home = () => {
             { icon: Star, label: 'Results & Certificates' },
             { icon: ShieldCheck, label: 'Curriculum Security' }
           ].map((item, idx) => (
-            <Link key={idx} to="/courses" className="flex items-center space-x-3 p-4 hover:bg-white transition-all group">
+            <Link key={idx} to="/courses" className="flex items-center space-x-3 p-4 hover:bg-bg-base transition-all group">
               <item.icon className="w-6 h-6 text-secondary group-hover:scale-110 transition-transform" />
               <span className="text-sm font-bold text-primary uppercase tracking-wider">{item.label}</span>
             </Link>
@@ -123,7 +167,7 @@ const Home = () => {
                 icon: Users
               }
             ].map((item, idx) => (
-              <div key={idx} className="academic-card group">
+              <div key={idx} className="card-base p-6 group hover:-translate-y-1">
                 <item.icon size={48} className="text-secondary mb-6 group-hover:scale-110 transition-transform" />
                 <h3 className="text-xl font-bold text-primary mb-3 uppercase">{item.title}</h3>
                 <p className="text-text-muted mb-6 text-sm">{item.desc}</p>
@@ -136,8 +180,12 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Futuristic TECHZONE Showcase */}
+      <TechZoneShowcase />
+
       {/* Stats Dashboard */}
       <section className="bg-primary py-20 text-white border-y-[10px] border-secondary">
+
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
           {[
             { count: '100+', label: 'Countries Reached' },
@@ -147,7 +195,7 @@ const Home = () => {
           ].map((stat, idx) => (
             <div key={idx} className="space-y-2">
               <h3 className="text-5xl font-extrabold text-accent">{stat.count}</h3>
-              <p className="text-sm font-bold uppercase tracking-widest text-blue-100">{stat.label}</p>
+              <p className="text-sm font-bold uppercase tracking-widest text-white/80">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -171,7 +219,7 @@ const Home = () => {
                     </div>
                     <div>
                       <h4 className="font-bold text-lg text-primary">{res.title}</h4>
-                      <p className="text-gray-500 text-sm leading-relaxed">{res.desc}</p>
+                      <p className="text-text-muted text-sm leading-relaxed">{res.desc}</p>
                     </div>
                   </div>
                 ))}

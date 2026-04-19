@@ -1,13 +1,22 @@
 const mongoose = require('mongoose');
 
 const studentSchema = new mongoose.Schema({
+  user: {
+    type: mongoose.Schema.ObjectId,
+    ref: 'User',
+    required: true
+  },
   name: {
     type: String,
     required: [true, 'Please add a name'],
   },
   image: {
     type: String,
-    default: 'https://via.placeholder.com/150?text=Student+Image',
+    default: function() {
+      // Use a varied set of professional avatars
+      const id = Math.floor(Math.random() * 70);
+      return `https://i.pravatar.cc/150?u=${this._id || id}`;
+    }
   },
   position: {
     type: String,

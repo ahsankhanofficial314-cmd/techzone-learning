@@ -48,7 +48,7 @@ const students = [
     name: 'Michael Scott',
     position: 'Data Analyst at BlueCorp',
     completedCourse: 'International AS & A-level: Mathematics',
-    testimonial: 'TechZone Learning provided the academic rigor I needed to succeed in my university entrance exams.',
+    testimonial: 'Techzone-Learning provided the academic rigor I needed to succeed in my university entrance exams.',
     image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80'
   },
   {
@@ -69,7 +69,7 @@ const students = [
 
 const admin = {
   name: 'Admin User',
-  email: 'admin@techzone.com',
+  email: 'admin@techzone-learning.com',
   password: 'password123',
   role: 'admin'
 };

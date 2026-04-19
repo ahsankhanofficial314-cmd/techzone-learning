@@ -2,12 +2,13 @@ import { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { AuthContext } from '../context/AuthContext';
-import { User, Mail, Lock, GraduationCap } from 'lucide-react';
+import { User, Mail, Lock, GraduationCap, Eye, EyeOff } from 'lucide-react';
 
 const Register = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const { register } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -36,14 +37,21 @@ const Register = () => {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-md w-full bg-bg-base p-10 border-t-8 border-secondary shadow-2xl"
+        className="card-base max-w-md w-full p-10 border-t-8 border-secondary shadow-2xl"
       >
         <div className="text-center mb-10">
-          <div className="bg-secondary w-12 h-12 rounded-sm flex items-center justify-center mx-auto mb-6">
-             <GraduationCap className="text-white" size={28} />
-          </div>
-          <h2 className="text-2xl font-bold uppercase tracking-widest text-primary">Student Registration</h2>
-          <p className="text-text-muted mt-2 text-xs font-bold uppercase tracking-[0.1em]">Join the TechZone academic network</p>
+          <Link to="/" className="inline-flex flex-col items-center group mb-8">
+            <motion.div 
+              whileHover={{ scale: 1.1, rotate: -5 }}
+              whileTap={{ scale: 0.9 }}
+              className="bg-white p-3 rounded-2xl shadow-xl mb-4 border border-gray-100 dark:border-gray-800"
+            >
+              <img src="/logo.png" alt="Techzone Logo" className="w-12 h-12 object-contain" />
+            </motion.div>
+            <h1 className="text-2xl font-black text-primary tracking-tighter uppercase group-hover:text-secondary transition-colors">Techzone</h1>
+          </Link>
+          <h2 className="text-xl font-bold uppercase tracking-widest text-text-main">Student Registration</h2>
+          <p className="text-text-muted mt-2 text-[10px] font-bold uppercase tracking-[0.2em] opacity-70 border-t border-secondary/10 pt-4 mx-10">Join the Techzone-Learning academic network</p>
         </div>
 
         {error && (
@@ -64,7 +72,7 @@ const Register = () => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 bg-bg-alt border border-primary/10 outline-none focus:ring-1 focus:ring-secondary transition-all text-sm font-medium"
+                className="input-base pl-11 py-3.5 text-sm font-medium"
                 placeholder="John Doe"
               />
             </div>
@@ -81,7 +89,7 @@ const Register = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 bg-bg-alt border border-primary/10 outline-none focus:ring-1 focus:ring-secondary transition-all text-sm font-medium"
+                className="input-base pl-11 py-3.5 text-sm font-medium"
                 placeholder="university@domain.com"
               />
             </div>
@@ -94,20 +102,27 @@ const Register = () => {
                 <Lock className="h-4 w-4 text-secondary" />
               </div>
               <input 
-                type="password" 
+                type={showPassword ? "text" : "password"} 
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 bg-bg-alt border border-primary/10 outline-none focus:ring-1 focus:ring-secondary transition-all text-sm font-medium"
+                className="input-base pl-11 pr-11 py-3.5 text-sm font-medium"
                 placeholder="••••••••"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-0 pr-4 flex items-center text-text-muted hover:text-primary transition-colors focus:outline-none"
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
             </div>
           </div>
 
           <div className="pt-4">
             <button 
               type="submit" 
-              className="w-full py-4 bg-secondary text-white font-bold uppercase tracking-[0.2em] text-sm hover:bg-primary transition-all shadow-xl"
+              className="btn-secondary w-full py-4 text-sm uppercase tracking-[0.2em] shadow-xl"
             >
               CREATE ACADEMIC ACCOUNT
             </button>

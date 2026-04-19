@@ -35,7 +35,7 @@ const Courses = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumbs */}
         <nav className="flex mb-8 text-sm font-bold uppercase tracking-widest text-secondary">
-          <Link to="/" className="hover:opacity-70">TechZone</Link>
+          <Link to="/" className="hover:opacity-70">Techzone-Learning</Link>
           <span className="mx-2">/</span>
           <span className="text-primary">Qualifications</span>
         </nav>
@@ -46,7 +46,7 @@ const Courses = () => {
           className="mb-12"
         >
           <h1 className="text-4xl font-bold text-primary uppercase tracking-tight mb-4">Qualifications & Specifications</h1>
-          <p className="text-gray-600 max-w-2xl font-medium">
+          <p className="text-text-muted max-w-2xl font-medium">
             Explore our comprehensive range of international qualifications, designed for excellence in the global classroom.
           </p>
         </motion.div>
@@ -61,7 +61,7 @@ const Courses = () => {
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-widest transition-all ${
                   activeLevel === level 
                   ? 'bg-primary text-white shadow-md' 
-                  : 'text-gray-500 hover:text-primary hover:bg-gray-100'
+                  : 'text-text-muted hover:text-primary hover:bg-gray-100'
                 }`}
               >
                 {level}
@@ -70,10 +70,10 @@ const Courses = () => {
           </div>
 
           <div className="relative w-full md:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted" />
             <input
               type="text"
-              className="w-full pl-10 pr-4 py-3 border border-gray-200 focus:ring-1 focus:ring-primary outline-none transition-all"
+              className="input-base pl-10 py-3 bg-bg-alt"
               placeholder="Search by subject..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -100,7 +100,7 @@ const Courses = () => {
                   viewport={{ once: true }}
                   transition={{ delay: idx % 3 * 0.1 }}
                   key={course._id || idx}
-                  className="bg-white shadow-sm hover:shadow-xl transition-all border border-gray-100 group flex flex-col h-full"
+                  className="card-base group flex flex-col h-full overflow-hidden hover:shadow-xl transition-all"
                 >
                   <div className="relative h-48 overflow-hidden bg-gray-200">
                     <img 
@@ -123,9 +123,12 @@ const Courses = () => {
 
                     <div className="pt-6 border-t border-gray-100 flex items-center justify-between">
                       <span className="text-primary font-bold text-lg">${course.fees}</span>
-                      <button className="flex items-center text-xs font-bold uppercase tracking-[0.1em] text-secondary hover:text-accent transition-colors">
+                      <Link 
+                        to={`/courses/${course._id}`}
+                        className="flex items-center text-xs font-bold uppercase tracking-[0.1em] text-secondary hover:text-accent transition-colors"
+                      >
                         View Details <ArrowRight className="ml-1 w-4 h-4" />
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </motion.div>

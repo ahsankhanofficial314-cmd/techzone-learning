@@ -5,8 +5,40 @@ const Course = require('../models/Course');
 // @access  Public
 exports.getCourses = async (req, res, next) => {
   try {
-    const courses = await Course.find();
-    res.status(200).json({ success: true, count: courses.length, data: courses });
+    const page = parseInt(req.query.page, 10) || 1;
+    const limit = parseInt(req.query.limit, 10) || 10;
+    const startIndex = (page - 1) * limit;
+    
+    // Search Filter
+    const search = req.query.search;
+    let queryObj = {};
+    if (search) {
+      queryObj = {
+        $or: [
+          { title: { $regex: search, $options: 'i' } },
+          { instructor: { $regex: search, $options: 'i' } }
+        ]
+      };
+    }
+
+    if (req.query.category) {
+      queryObj.category = req.query.category;
+    }
+
+    const total = await Course.countDocuments(queryObj);
+    const courses = await Course.find(queryObj).sort({ createdAt: -1 }).skip(startIndex).limit(limit);
+
+    res.status(200).json({ 
+      success: true, 
+      count: courses.length, 
+      total,
+      pagination: {
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit)
+      },
+      data: courses 
+    });
   } catch (err) {
     res.status(400).json({ success: false, message: err.message });
   }

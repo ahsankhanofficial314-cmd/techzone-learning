@@ -6,6 +6,7 @@
     "backend": "cd backend && npm run dev",
     "frontend": "cd frontend && npm run dev",
     "dev": "npx concurrently \"npm run backend\" \"npm run frontend\"",
+    "tunnel": "npx localtunnel --port 5173 --subdomain techzone-mobile-live",
     "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install"
   },
   "dependencies": {

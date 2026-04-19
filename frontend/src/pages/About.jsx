@@ -19,7 +19,7 @@ const About = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold uppercase tracking-[0.3em] mb-4"
           >
-            About TechZone
+            About Techzone-Learning
           </motion.h1>
           <div className="h-1.5 w-24 bg-accent mx-auto mb-8"></div>
           <p className="text-xl font-medium tracking-wide text-blue-100 italic">
@@ -40,7 +40,7 @@ const About = () => {
             <h2 className="text-3xl font-bold text-primary uppercase tracking-widest flex items-center gap-4">
               <Target className="text-secondary" /> Our Mission
             </h2>
-            <p className="text-gray-600 text-lg leading-relaxed font-medium">
+            <p className="text-text-muted text-lg leading-relaxed font-medium">
               To provide world-class, rigorous, and accessible international qualifications that empower students from all backgrounds to achieve their highest academic potential and secure places at the world's leading universities.
             </p>
             <div className="space-y-4 pt-4">
@@ -69,11 +69,11 @@ const About = () => {
       </section>
 
       {/* Values Grid */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-bg-base">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-primary uppercase tracking-widest mb-4">The TechZone Pillars</h2>
-            <p className="text-gray-500 font-medium">Built on the foundation of international academic integrity.</p>
+            <h2 className="text-3xl font-bold text-primary uppercase tracking-widest mb-4">The Techzone-Learning Pillars</h2>
+            <p className="text-text-muted font-medium">Built on the foundation of international academic integrity.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -103,7 +103,7 @@ const About = () => {
                   <pillar.icon size={32} />
                 </div>
                 <h3 className="text-xl font-bold text-primary uppercase mb-3 tracking-tight">{pillar.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">{pillar.desc}</p>
+                <p className="text-text-muted text-sm leading-relaxed max-w-xs mx-auto">{pillar.desc}</p>
               </motion.div>
             ))}
           </div>

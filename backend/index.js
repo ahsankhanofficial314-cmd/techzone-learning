@@ -1,6 +1,7 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
+const path = require('path');
 const connectDB = require('./config/db');
 const autoSeed = require('./autoSeed');
 
@@ -20,16 +21,34 @@ const app = express();
 // Body parser
 app.use(express.json());
 
-// Enable CORS
-app.use(cors());
+// Professional Logging Middleware
+app.use((req, res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url} - IP: ${req.ip}`);
+  next();
+});
+
+// Enable CORS with support for local network and tunnels
+app.use(cors({
+  origin: '*', // For development, allow all origins to prevent mobile blocked requests
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Bypass-Tunnel-Reminder', 'ngrok-skip-browser-warning']
+}));
 
 // Mount routers
 app.use('/api/auth', auth);
 app.use('/api/courses', courses);
 app.use('/api/students', students);
 
-app.get('/', (req, res) => {
-  res.send('TechZone Learning API is running...');
+// Serve static assets in production
+const frontendPath = path.join(__dirname, '../frontend/dist');
+app.use(express.static(frontendPath));
+
+// Handle SPA routing: All non-API routes go to the frontend index.html
+app.use((req, res) => {
+  if (req.url.startsWith('/api')) {
+    return res.status(404).json({ success: false, message: 'API route not found' });
+  }
+  res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
 const PORT = process.env.PORT || 5000;

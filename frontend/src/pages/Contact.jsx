@@ -42,7 +42,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm text-primary uppercase tracking-wider">Email Inquiry</h4>
-                    <p className="text-gray-600 text-sm">support@techzone-international.org</p>
+                    <p className="text-text-muted text-sm">support@techzone-learning-international.org</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
@@ -51,7 +51,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm text-primary uppercase tracking-wider">International Helpline</h4>
-                    <p className="text-gray-600 text-sm">+44 20 8123 4567</p>
+                    <p className="text-text-muted text-sm">+44 20 8123 4567</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
@@ -60,7 +60,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm text-primary uppercase tracking-wider">Headquarters</h4>
-                    <p className="text-gray-600 text-sm leading-relaxed">
+                    <p className="text-text-muted text-sm leading-relaxed">
                       124 Oxford Street, Academic Quarter,<br/> London, W1D 1LL, UK
                     </p>
                   </div>
@@ -160,7 +160,7 @@ const Contact = () => {
       </div>
 
       {/* Social Support */}
-      <section className="bg-white py-12 border-t border-gray-100">
+      <section className="bg-bg-base py-12 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center space-x-4">
             <div className="bg-secondary p-3 text-white">
@@ -168,7 +168,7 @@ const Contact = () => {
             </div>
             <div>
               <h4 className="font-bold text-primary uppercase tracking-tight">Global Network</h4>
-              <p className="text-xs text-gray-500 font-medium">Supporting 100+ nations across the world.</p>
+              <p className="text-xs text-text-muted font-medium">Supporting 100+ nations across the world.</p>
             </div>
           </div>
           <div className="flex space-x-4">
