@@ -37,7 +37,7 @@ const Navbar = () => {
     logout();
     setIsOpen(false);
     setIsProfileOpen(false);
-    navigate('/');
+    window.location.href = '/';
   };
 
   const handleSwitch = (index) => {

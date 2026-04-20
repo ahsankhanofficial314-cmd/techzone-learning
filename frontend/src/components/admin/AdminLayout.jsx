@@ -120,7 +120,7 @@ const AdminLayout = () => {
             </div>
           </div>
           <button
-            onClick={logout}
+            onClick={() => { logout(); window.location.href = '/'; }}
             className="w-full flex items-center space-x-3 px-4 py-2.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl font-semibold transition-colors text-sm"
           >
             <LogOut size={18} />
@@ -143,10 +143,18 @@ const AdminLayout = () => {
               <Menu size={22} className="text-text-muted" />
             </button>
             <div>
-              <h2 className="text-lg font-bold text-text-main dark:text-white">
+              <h2 
+                className="text-lg font-bold"
+                style={{ color: isDark ? 'white' : 'black' }}
+              >
                 {currentPage === 'dashboard' || currentPage === 'admin' ? 'Dashboard Overview' : currentPage.charAt(0).toUpperCase() + currentPage.slice(1)}
               </h2>
-              <p className="text-xs text-text-muted hidden sm:block">TECHZONE Admin Panel</p>
+              <p 
+                className="text-xs hidden sm:block"
+                style={{ color: isDark ? '#94a3b8' : 'black' }}
+              >
+                TECHZONE Admin Panel
+              </p>
             </div>
           </div>
 
@@ -211,7 +219,7 @@ const AdminLayout = () => {
                   </div>
                   <div className="p-2 border-t border-gray-100 dark:border-gray-800">
                     <button
-                      onClick={logout}
+                      onClick={() => { logout(); window.location.href = '/'; }}
                       className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                     >
                       <LogOut size={18} />

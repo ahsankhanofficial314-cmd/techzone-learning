@@ -101,9 +101,13 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    // Only remove the currently active account, keep all other saved accounts
+    const remaining = accounts.filter(acc => acc.token !== token);
     setToken(null);
     setUser(null);
+    setAccounts(remaining);
     localStorage.removeItem('token');
+    localStorage.setItem('accounts', JSON.stringify(remaining));
   };
 
   return (

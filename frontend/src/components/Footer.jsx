@@ -170,15 +170,15 @@ const Footer = () => {
               <h4 className="text-emerald-400 font-black uppercase tracking-[0.2em] text-sm mb-8 drop-shadow-sm">Connect</h4>
               <ul className="space-y-6 text-sm text-blue-100">
                 <li className="flex items-start space-x-3">
-                  <MapPin className="text-secondary flex-shrink-0" size={18} />
+                  <MapPin className="!text-white flex-shrink-0" size={18} />
                   <span>124 Oxford Street, Academic Quarter, London, UK</span>
                 </li>
                 <li className="flex items-center space-x-3">
-                  <Phone className="text-secondary flex-shrink-0" size={18} />
+                  <Phone className="!text-white flex-shrink-0" size={18} />
                   <span>+44 20 8123 4567</span>
                 </li>
                 <li className="flex items-center space-x-3">
-                  <Mail className="text-secondary flex-shrink-0" size={18} />
+                  <Mail className="!text-white flex-shrink-0" size={18} />
                   <span>support@techzone-learning.org</span>
                 </li>
               </ul>

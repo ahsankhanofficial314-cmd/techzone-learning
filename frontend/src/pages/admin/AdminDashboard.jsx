@@ -1,23 +1,23 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Users, 
-  BookOpen, 
-  DollarSign, 
-  TrendingUp, 
-  ArrowUpRight, 
+import {
+  Users,
+  BookOpen,
+  DollarSign,
+  TrendingUp,
+  ArrowUpRight,
   ArrowDownRight,
   Plus,
   Filter,
   Download
 } from 'lucide-react';
-import { 
-  AreaChart, 
-  Area, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
   BarChart,
   Bar,
@@ -92,14 +92,14 @@ const AdminDashboard = () => {
   const handleDownload = (chartData, filename) => {
     try {
       if (!chartData || !chartData.length) return;
-      
+
       // Generate CSV content
       const headers = Object.keys(chartData[0]).join(',');
-      const rows = chartData.map(row => Object.values(row).map(v => 
+      const rows = chartData.map(row => Object.values(row).map(v =>
         typeof v === 'string' ? `"${v.replace(/"/g, '""')}"` : v
       ).join(','));
       const csvContent = "data:text/csv;charset=utf-8," + headers + "\n" + rows.join("\n");
-      
+
       // Create download link
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
@@ -115,37 +115,37 @@ const AdminDashboard = () => {
   };
 
   const statCards = [
-    { 
-      title: 'Total Students', 
-      value: stats.students, 
-      change: '+12.5%', 
-      isUp: true, 
-      icon: <Users className="text-blue-600" />, 
-      color: 'bg-blue-100 dark:bg-blue-900/30' 
+    {
+      title: 'Total Students',
+      value: stats.students,
+      change: '+12.5%',
+      isUp: true,
+      icon: <Users className="text-blue-600" />,
+      color: 'bg-blue-100 dark:bg-blue-900/30'
     },
-    { 
-      title: 'Total Courses', 
-      value: stats.courses, 
-      change: '+3', 
-      isUp: true, 
-      icon: <BookOpen className="text-purple-600" />, 
-      color: 'bg-purple-100 dark:bg-purple-900/30' 
+    {
+      title: 'Total Courses',
+      value: stats.courses,
+      change: '+3',
+      isUp: true,
+      icon: <BookOpen className="text-purple-600" />,
+      color: 'bg-purple-100 dark:bg-purple-900/30'
     },
-    { 
-      title: 'Revenue', 
-      value: stats?.revenue ? `$${stats.revenue.toLocaleString()}` : '$0', 
-      change: '+8.2%', 
-      isUp: true, 
-      icon: <DollarSign className="text-emerald-600" />, 
-      color: 'bg-emerald-100 dark:bg-emerald-900/30' 
+    {
+      title: 'Revenue',
+      value: stats?.revenue ? `$${stats.revenue.toLocaleString()}` : '$0',
+      change: '+8.2%',
+      isUp: true,
+      icon: <DollarSign className="text-emerald-600" />,
+      color: 'bg-emerald-100 dark:bg-emerald-900/30'
     },
-    { 
-      title: 'Course Completion', 
-      value: '78%', 
-      change: '-2.4%', 
-      isUp: false, 
-      icon: <TrendingUp className="text-orange-600" />, 
-      color: 'bg-orange-100 dark:bg-orange-900/30' 
+    {
+      title: 'Course Completion',
+      value: '78%',
+      change: '-2.4%',
+      isUp: false,
+      icon: <TrendingUp className="text-orange-600" />,
+      color: 'bg-orange-100 dark:bg-orange-900/30'
     },
   ];
 
@@ -167,14 +167,14 @@ const AdminDashboard = () => {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button 
+          <button
             onClick={() => navigate('/admin/courses')}
             className="btn-outline text-sm shadow-sm flex items-center gap-2"
           >
             <Filter size={18} />
             Filter Courses
           </button>
-          <button 
+          <button
             onClick={() => navigate('/admin/courses')}
             className="btn-primary text-sm shadow-md active:scale-95 flex items-center gap-2"
           >
@@ -226,7 +226,7 @@ const AdminDashboard = () => {
               <h3 className="text-lg font-bold text-text-main">Student Growth</h3>
               <p className="text-xs text-text-muted mt-1">Monthly enrollment trends</p>
             </div>
-            <button 
+            <button
               onClick={() => handleDownload(data, 'student_growth')}
               className="p-2 hover:bg-primary/10 rounded-lg transition-colors group"
               title="Download Data"
@@ -239,43 +239,43 @@ const AdminDashboard = () => {
               <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorStudents" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#4f46e5" stopOpacity={0.01}/>
+                    <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#4f46e5" stopOpacity={0.01} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid 
-                  strokeDasharray="3 3" 
-                  vertical={false} 
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
                   stroke={isDarkMode ? '#374151' : '#e5e7eb'}
                   opacity={0.5}
                 />
-                <XAxis 
-                  dataKey="name" 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 12 }} 
+                <XAxis
+                  dataKey="name"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 12 }}
                 />
-                <YAxis 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 12 }} 
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 12 }}
                   width={40}
                 />
-                <Tooltip 
-                  contentStyle={{ 
-                    borderRadius: '12px', 
+                <Tooltip
+                  contentStyle={{
+                    borderRadius: '12px',
                     border: `1px solid ${isDarkMode ? '#374151' : '#e5e7eb'}`,
                     backgroundColor: isDarkMode ? '#1f2937' : '#ffffff',
                     boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'
                   }}
                   labelStyle={{ color: isDarkMode ? '#f3f4f6' : '#111827' }}
                 />
-                <Area 
-                  type="monotone" 
-                  dataKey="students" 
-                  stroke="#4f46e5" 
+                <Area
+                  type="monotone"
+                  dataKey="students"
+                  stroke="#4f46e5"
                   strokeWidth={3}
-                  fillOpacity={1} 
+                  fillOpacity={1}
                   fill="url(#colorStudents)"
                   isAnimationActive={true}
                   animationDuration={1000}
@@ -297,7 +297,7 @@ const AdminDashboard = () => {
               <h3 className="text-lg font-bold text-text-main">Revenue Pulse</h3>
               <p className="text-xs text-text-muted mt-1">Income performance metrics</p>
             </div>
-            <select 
+            <select
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
               className="bg-bg-alt dark:bg-gray-800 text-sm text-white outline-none border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-1.5 hover:border-primary/50 transition-colors cursor-pointer"
@@ -310,39 +310,39 @@ const AdminDashboard = () => {
           <div className="h-[240px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dailyData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid 
-                  strokeDasharray="3 3" 
-                  vertical={false} 
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
                   stroke={isDarkMode ? '#374151' : '#e5e7eb'}
                   opacity={0.5}
                 />
-                <XAxis 
-                  dataKey="day" 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 10 }} 
+                <XAxis
+                  dataKey="day"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 10 }}
                 />
-                <YAxis 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 10 }} 
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: isDarkMode ? '#9ca3af' : '#6b7280', fontSize: 10 }}
                   width={25}
                 />
-                <Tooltip 
-                  cursor={{ 
+                <Tooltip
+                  cursor={{
                     fill: isDarkMode ? 'rgba(59, 130, 246, 0.1)' : 'rgba(59, 130, 246, 0.05)',
                     strokeWidth: 0
                   }}
-                  contentStyle={{ 
-                    borderRadius: '12px', 
+                  contentStyle={{
+                    borderRadius: '12px',
                     border: `1px solid ${isDarkMode ? '#374151' : '#e5e7eb'}`,
                     backgroundColor: isDarkMode ? '#000000' : '#ffffff',
                     boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'
                   }}
                   labelStyle={{ color: isDarkMode ? '#f3f4f6' : '#111827' }}
                 />
-                <Bar 
-                  dataKey="revenue" 
+                <Bar
+                  dataKey="revenue"
                   radius={[4, 4, 0, 0]}
                   isAnimationActive={true}
                   animationDuration={1000}
@@ -356,19 +356,19 @@ const AdminDashboard = () => {
           </div>
 
           <div className="mt-8">
-             <div className="flex items-center justify-between mb-4 px-2">
-                <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Daily Signal Performance</h4>
-                <div className="h-0.5 flex-1 mx-4 bg-gray-100 dark:bg-gray-800 rounded-full opacity-50" />
-             </div>
-             <div className="grid grid-cols-7 gap-2">
-                {dailyData.map((item) => (
-                  <div key={item.day} className="flex flex-col items-center justify-center p-2 rounded-2xl bg-bg-alt/30 border border-gray-100/50 dark:border-gray-800/50 hover:bg-primary/5 transition-colors group">
-                    <span className="text-[9px] font-bold text-text-muted uppercase mb-1">{item.day}</span>
-                    <span className="text-sm font-black text-text-main group-hover:text-primary transition-colors">{item.signals}</span>
-                    <div className="mt-1 w-1 h-1 rounded-full bg-primary/40 group-hover:bg-primary group-hover:scale-150 transition-all" />
-                  </div>
-                ))}
-             </div>
+            <div className="flex items-center justify-between mb-4 px-2">
+              <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Daily Signal Performance</h4>
+              <div className="h-0.5 flex-1 mx-4 bg-gray-100 dark:bg-gray-800 rounded-full opacity-50" />
+            </div>
+            <div className="grid grid-cols-7 gap-2">
+              {dailyData.map((item) => (
+                <div key={item.day} className="flex flex-col items-center justify-center p-2 rounded-2xl bg-bg-alt/30 border border-gray-100/50 dark:border-gray-800/50 hover:bg-primary/5 transition-colors group">
+                  <span className="text-[9px] font-bold text-text-muted uppercase mb-1">{item.day}</span>
+                  <span className="text-sm font-black text-text-main group-hover:text-primary transition-colors">{item.signals}</span>
+                  <div className="mt-1 w-1 h-1 rounded-full bg-primary/40 group-hover:bg-primary group-hover:scale-150 transition-all" />
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>
@@ -378,7 +378,7 @@ const AdminDashboard = () => {
         <div className="lg:col-span-2 card-base p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-bold">Recent Activities</h3>
-            <button 
+            <button
               onClick={() => navigate('/admin/users')}
               className="text-sm font-medium text-primary hover:text-blue-600 transition-colors hover:underline"
             >
@@ -433,7 +433,7 @@ const AdminDashboard = () => {
               </div>
             </div>
           </div>
-          
+
           <div className="mt-10 p-4 bg-primary/5 rounded-2xl border border-primary/10">
             <h4 className="text-sm font-bold text-primary">Pro Tip!</h4>
             <p className="text-xs text-text-muted mt-1">Your 'Web Development' course segment has seen a 20% spike in retention this week.</p>
