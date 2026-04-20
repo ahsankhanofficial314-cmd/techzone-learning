@@ -3,13 +3,7 @@ import axios from 'axios';
 const getBaseURL = () => {
   if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
   
-  // If we're on localhost, assume the backend is on port 5000 of the same host
-  if (window.location.hostname === 'localhost') {
-    return 'http://localhost:5000/api';
-  }
-  
-  // Fallback for custom domains or production URLs
-  return '/api'; 
+  return 'https://techzone-learning.vercel.app/api'; 
 };
 
 const api = axios.create({
